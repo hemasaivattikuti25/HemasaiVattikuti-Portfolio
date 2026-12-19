@@ -29,6 +29,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   const url = `${PROFILE.portfolioUrls.primary}/work/${project.slug}`;
+  const imageUrl = `${PROFILE.portfolioUrls.primary}${project.screenshot.endsWith(".svg") ? PROFILE.secondaryPhoto : project.screenshot}`;
   return {
     title: `${project.name} — Engineering Case Study`,
     description: project.shortDescription,
@@ -40,7 +41,7 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: `${PROFILE.portfolioUrls.primary}${project.screenshot.endsWith(".svg") ? PROFILE.secondaryPhoto : project.screenshot}`,
+          url: imageUrl,
           alt: project.screenshotAlt
         }
       ]
@@ -48,7 +49,8 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `${project.name} — Engineering Case Study`,
-      description: project.shortDescription
+      description: project.shortDescription,
+      images: [imageUrl]
     }
   };
 }

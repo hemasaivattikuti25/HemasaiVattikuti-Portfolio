@@ -26,16 +26,49 @@ function getCanonicalPersonNode() {
       "@type": "Organization",
       name: "Target Corporation India"
     },
+    hasOccupation: {
+      "@type": "Role",
+      roleName: "Tech Apprentice @ Target",
+      description:
+        "Software Engineer focused on backend engineering, distributed systems and applied AI applications."
+    },
     homeLocation: {
       "@type": "Country",
       name: PROFILE.location
     },
-    affiliation: {
+    alumniOf: {
       "@type": "CollegeOrUniversity",
       "@id": SEO_IDS.vitap,
       name: "Vellore Institute of Technology — Andhra Pradesh (VIT-AP)",
       sameAs: "https://vitap.ac.in/"
     },
+    affiliation: {
+      "@id": SEO_IDS.vitap
+    },
+    award: [
+      "4th Place — Google Cloud Hackathon (GoogleDevs Sprint 2K25, VIT-AP, 486 participants)",
+      "7th Place — Simverse Hackathon (Real-time Physics Simulator, VIT-AP, 490+ participants)"
+    ],
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "AI Agents and Agentic AI with Python & Generative AI",
+        credentialCategory: "Course Certificate",
+        recognizedBy: { "@type": "Organization", name: "Vanderbilt University" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Machine Learning Specialization (Supervised & Advanced Learning Algorithms)",
+        credentialCategory: "Specialization",
+        recognizedBy: { "@type": "Organization", name: "Stanford University / DeepLearning.AI" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "FastAPI & Backend Development",
+        credentialCategory: "Course Certificate",
+        recognizedBy: { "@type": "Organization", name: "Packt / Coursera" }
+      }
+    ],
     sameAs: [
       PROFILE.github,
       PROFILE.linkedin,
@@ -49,11 +82,17 @@ function getCanonicalPersonNode() {
       "Distributed Systems",
       "Applied AI",
       "Retrieval-Augmented Generation",
+      "FastEmbed ONNX",
+      "NVIDIA NIM",
       "Python",
+      "TypeScript",
       "FastAPI",
       "PostgreSQL",
+      "Supabase",
+      "pgvector",
       "MongoDB Replica Sets",
       "Next.js",
+      "React",
       "Docker"
     ]
   };

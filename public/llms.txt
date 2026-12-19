@@ -6,12 +6,12 @@ LinkedIn: https://www.linkedin.com/in/hemasaivattikuti/
 Instagram: https://www.instagram.com/hemasai_25
 Contact: hemasaivattikuti2727@gmail.com
 
-## Public Summary
-Hemasai Vattikuti is a software engineer working across backend engineering, distributed systems and applied AI applications.
+## Entity & Professional Overview
+- Who is Hemasai Vattikuti? Hemasai Vattikuti is a software engineer based in India working across backend engineering, distributed systems, and applied AI applications.
 - Current role: Tech Apprentice @ Target (Target Corporation India).
-- Past internship: Project Intern — Backend & Distributed Systems at DRDL, DRDO (August – November 2025, Hyderabad).
-- Commercial delivery: Sole Full-Stack Developer for Orion Movers (June – July 2026, New Zealand).
-- Education: B.Tech Computer Science and Engineering, VIT-AP (2023 – June 2027).
+- Past internship: Project Intern — Backend & Distributed Systems at DRDL, DRDO (Ministry of Defence, Government of India, Hyderabad, August – November 2025).
+- Commercial delivery: Sole Full-Stack Developer for Orion Movers in New Zealand (June – July 2026).
+- Education: B.Tech in Computer Science and Engineering at VIT-AP (Vellore Institute of Technology — Andhra Pradesh, 2023 – June 2027).
 
 ## Primary Routes
 - Home: https://hemasai-vattikuti-portfolio.vercel.app/
@@ -21,8 +21,8 @@ Hemasai Vattikuti is a software engineer working across backend engineering, dis
 - Engineering Journal: https://hemasai-vattikuti-portfolio.vercel.app/journal
 - Contact: https://hemasai-vattikuti-portfolio.vercel.app/contact
 
-## Case Studies
-- getArole.in (Career Tech / Local ONNX Matching): https://hemasai-vattikuti-portfolio.vercel.app/work/getarole (Live: https://getarole.in)
-- Mithra Life OS (Local-First AI Productivity): https://hemasai-vattikuti-portfolio.vercel.app/work/mithra-life-os (Live: https://www.mithra-lifeos.com)
-- Orion Movers (Commercial Full-Stack & CRM): https://hemasai-vattikuti-portfolio.vercel.app/work/orion-movers (Live: https://www.orionmovers.co.nz)
-- DRDO DAMS (Simulated 3-Node MongoDB Replica Set Prototype): https://hemasai-vattikuti-portfolio.vercel.app/work/drdo-dams
+## Featured Case Studies & Live Products
+- getArole.in (AI career discovery & local ONNX semantic matching): https://hemasai-vattikuti-portfolio.vercel.app/work/getarole (Live: https://getarole.in | GitHub: https://github.com/hemasaivattikuti25/getArole)
+- Mithra Life OS (Local-first AI productivity platform, 941+ authenticated users per résumé): https://hemasai-vattikuti-portfolio.vercel.app/work/mithra-life-os (Live: https://www.mithra-lifeos.com | GitHub: https://github.com/hemasaivattikuti25/Mithra-AI-life-os)
+- Orion Movers (Commercial New Zealand relocation site & dispatch CRM): https://hemasai-vattikuti-portfolio.vercel.app/work/orion-movers (Live: https://www.orionmovers.co.nz)
+- DRDO DAMS (Demonstration 3-node MongoDB replica set & FastAPI asset management prototype): https://hemasai-vattikuti-portfolio.vercel.app/work/drdo-dams (GitHub: https://github.com/hemasaivattikuti25/drdo_p1)

@@ -22,9 +22,18 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About ${PROFILE.name} | ${PROFILE.positioning}`,
     description:
-      "Background, engineering principles, technical capabilities, verified certifications and FAQ.",
+      "Background, engineering principles, technical capabilities and verified credentials of Hemasai Vattikuti.",
     url,
-    type: "profile"
+    siteName: PROFILE.name,
+    type: "profile",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.name} — ${PROFILE.positioning}`
+      }
+    ]
   }
 };
 

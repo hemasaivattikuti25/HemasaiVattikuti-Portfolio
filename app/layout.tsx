@@ -37,18 +37,23 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Backend Engineer",
     "Distributed Systems",
-    "Applied AI Engineer",
-    "FastAPI",
-    "RAG",
-    "pgvector",
+    "Applied AI",
+    "Product Builder",
+    "Tech Apprentice Target",
+    "Target Corporation India",
+    "DRDL DRDO Intern",
     "getArole.in",
     "Mithra Life OS",
-    "DRDO Intern"
+    "Orion Movers",
+    "FastAPI",
+    "pgvector",
+    "VIT-AP",
+    "India"
   ],
   authors: [{ name: PROFILE.name, url: PROFILE.portfolioUrls.primary }],
   creator: PROFILE.name,
   alternates: {
-    canonical: "/"
+    canonical: PROFILE.portfolioUrls.primary
   },
   openGraph: {
     type: "website",
@@ -57,27 +62,46 @@ export const metadata: Metadata = {
     title: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
     description:
       "I build intelligent software, engineer reliable systems, and transform complex ideas into products that solve real-world problems.",
-    siteName: "Hemasai Vattikuti",
-    images: [
-      {
-        url: PROFILE.secondaryPhoto,
-        width: 800,
-        height: 800,
-        alt: "Hemasai Vattikuti — Software Engineer"
-      }
-    ]
+    siteName: "Hemasai Vattikuti"
   },
   twitter: {
     card: "summary_large_image",
     title: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
     description:
-      "I build intelligent software, engineer reliable systems, and transform complex ideas into products that solve real-world problems.",
-    images: [PROFILE.secondaryPhoto]
+      "I build intelligent software, engineer reliable systems, and transform complex ideas into products that solve real-world problems."
   },
   robots: {
     index: true,
-    follow: true
-  }
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1
+    }
+  },
+  other: {
+    "geo.region": "IN",
+    "geo.placename": "India"
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+            ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+            : {}),
+          ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+            ? {
+                other: {
+                  "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+                }
+              }
+            : {})
+        }
+      }
+    : {})
 };
 
 export default function RootLayout({

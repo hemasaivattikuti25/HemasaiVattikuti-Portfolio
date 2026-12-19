@@ -21,7 +21,16 @@ export const metadata: Metadata = {
     description:
       "Technical architecture notes on local ONNX embeddings, bounded LLM context injection, and single-authoritative fallback design.",
     url,
-    type: "website"
+    siteName: PROFILE.name,
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.name} — ${PROFILE.positioning}`
+      }
+    ]
   }
 };
 

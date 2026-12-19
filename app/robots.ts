@@ -17,11 +17,18 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/"
       },
       {
+        userAgent: "ChatGPT-User",
+        allow: "/"
+      },
+      {
+        userAgent: "PerplexityBot",
+        allow: "/"
+      },
+      {
         userAgent: "*",
         allow: "/"
       }
     ],
-    sitemap: `${PROFILE.portfolioUrls.primary}/sitemap.xml`,
-    host: PROFILE.portfolioUrls.primary
+    sitemap: `${PROFILE.portfolioUrls.primary}/sitemap.xml`
   };
 }

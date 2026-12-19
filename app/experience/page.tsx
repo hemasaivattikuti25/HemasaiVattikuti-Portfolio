@@ -21,7 +21,16 @@ export const metadata: Metadata = {
     description:
       "Career timeline across DRDO defence research infrastructure, independent commercial delivery, AI products and Target Corporation India.",
     url,
-    type: "website"
+    siteName: PROFILE.name,
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.name} — ${PROFILE.positioning}`
+      }
+    ]
   }
 };
 

@@ -20,7 +20,16 @@ export const metadata: Metadata = {
     description:
       "Reach Hemasai Vattikuti directly via email, LinkedIn, GitHub or Instagram.",
     url,
-    type: "website"
+    siteName: PROFILE.name,
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${PROFILE.name} — ${PROFILE.positioning}`
+      }
+    ]
   }
 };
 

@@ -22,8 +22,7 @@ export const PROFILE: ProfileData = {
   portraitCutout: "/images/hemasai-portrait.png",
   secondaryPhoto: "/images/hemasai-profile.jpg",
   portfolioUrls: {
-    primary: "https://hemasai-vattikuti-portfolio.vercel.app",
-    githubPages: "https://hemasaivattikuti25.github.io/HemasaiVattikuti-Portfolio/"
+    primary: "https://hemasai-vattikuti-portfolio.vercel.app"
   },
   hero: {
     designation: "SOFTWARE ENGINEER · APPLIED AI · PRODUCT BUILDER",

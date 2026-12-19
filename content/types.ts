@@ -19,7 +19,6 @@ export interface ProfileData {
   secondaryPhoto: string;
   portfolioUrls: {
     primary: string;
-    githubPages: string;
   };
   hero: {
     designation: string;
