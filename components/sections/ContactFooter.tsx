@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { GmailButton } from "@/components/ui/GmailButton";
 import { PillButton } from "@/components/ui/PillButton";
 import { PROFILE } from "@/content/profile";
@@ -30,7 +31,8 @@ export function ContactFooter() {
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Oversized editorial closing section */}
-        <div>
+        <Reveal>
+          <div>
           <div className="font-mono-label text-sm font-medium uppercase tracking-[0.14em] text-[var(--ink-secondary)] sm:text-[15px]">
             {PROFILE.contact.eyebrow}
           </div>
@@ -111,10 +113,11 @@ export function ContactFooter() {
             </div>
           </div>
         </div>
+        </Reveal>
 
         {/* Fluxio-inspired lower editorial footer */}
         <div className="grid grid-cols-1 items-end gap-10 pt-14 lg:grid-cols-12">
-          <div className="space-y-2 lg:col-span-4">
+          <Reveal className="space-y-2 lg:col-span-4">
             <div className="font-serif-display text-3xl tracking-[-0.03em] text-[var(--ink-primary)]">
               {PROFILE.name}
             </div>
@@ -124,19 +127,19 @@ export function ContactFooter() {
             <p className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
               {PROFILE.statusLabel}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="hidden justify-center lg:col-span-4 lg:flex">
-            <div className="relative h-56 w-48 overflow-hidden opacity-90">
+          <Reveal delay={0.08} className="flex justify-center py-2 lg:col-span-4 lg:py-0">
+            <div className="relative h-48 w-40 overflow-hidden opacity-90 sm:h-56 sm:w-48">
               <Image
                 src={PROFILE.portraitCutout}
-                alt=""
+                alt={`${PROFILE.name} portrait`}
                 fill
-                sizes="192px"
+                sizes="(max-width: 640px) 160px, 192px"
                 className="portrait-fade-mask object-contain object-bottom grayscale"
               />
             </div>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-4">
             <div className="font-mono-label mb-3 text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">

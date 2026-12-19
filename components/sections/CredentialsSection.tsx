@@ -131,11 +131,9 @@ export function CredentialsSection() {
           </div>
 
           <div className="mt-10 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
-            {CERTIFICATIONS.map((cert) => (
-              <div
-                key={cert.id}
-                className="grid grid-cols-1 items-baseline gap-3 py-6 sm:grid-cols-12 sm:gap-6"
-              >
+            {CERTIFICATIONS.map((cert, idx) => (
+              <Reveal key={cert.id} delay={idx * 0.04}>
+                <div className="grid grid-cols-1 items-baseline gap-3 py-6 sm:grid-cols-12 sm:gap-6">
                 <div className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-secondary)] sm:col-span-2">
                   {cert.date}
                 </div>
@@ -179,6 +177,7 @@ export function CredentialsSection() {
                   )}
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

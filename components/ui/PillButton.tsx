@@ -19,7 +19,7 @@ export function PillButton({
   className = ""
 }: PillButtonProps) {
   const base =
-    "group inline-flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5 text-[13px] font-medium tracking-[-0.01em] transition-all duration-300";
+    "group inline-flex items-center gap-3 rounded-full py-1.5 pl-2 pr-5 text-[13px] font-medium tracking-[-0.01em] transition-all duration-300 active:scale-[0.97]";
 
   const styles = {
     dark: "bg-[var(--bg-dark)] text-[var(--ink-light)] hover:bg-[#232321]",

@@ -1,5 +1,6 @@
 "use client";
 
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { JOURNEY_MILESTONES, SUPPORTING_INTERNSHIPS } from "@/content/experience";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
@@ -11,6 +12,17 @@ const EARLIER_INTERNSHIPS_ID = "earlier-internships";
 export function JourneySection() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>(JOURNEY_MILESTONES[0]?.id ?? "");
+  const [isSplitMode, setIsSplitMode] = useState(false);
+
+  useEffect(() => {
+    const updateMode = () => {
+      const el = scrollContainerRef.current;
+      setIsSplitMode(Boolean(el && el.scrollHeight > el.clientHeight + 8));
+    };
+    updateMode();
+    window.addEventListener("resize", updateMode);
+    return () => window.removeEventListener("resize", updateMode);
+  }, []);
 
   const navEntries = useMemo(
     () => [
@@ -206,12 +218,16 @@ export function JourneySection() {
               className="journey-scroll-panel focus:outline-none lg:h-[500px] lg:overflow-y-auto lg:pl-2 lg:pr-4 xl:h-[520px]"
             >
               <ol className="relative ml-2.5 space-y-6 border-l border-[var(--border-hairline-strong)] pl-6 sm:pl-10">
-                {JOURNEY_MILESTONES.map((item) => (
+                {JOURNEY_MILESTONES.map((item, idx) => (
                   <li
                     key={item.id}
                     id={`milestone-${item.id}`}
                     className="relative scroll-mt-4"
                   >
+                    <Reveal
+                      delay={idx * 0.04}
+                      viewportRoot={isSplitMode ? scrollContainerRef : undefined}
+                    >
                     {/* Timeline node marker on left spine */}
                     <span
                       aria-hidden="true"
@@ -365,6 +381,7 @@ export function JourneySection() {
                         </div>
                       )}
                     </article>
+                    </Reveal>
                   </li>
                 ))}
               </ol>
@@ -378,9 +395,13 @@ export function JourneySection() {
                   EARLIER FOUNDATION INTERNSHIPS
                 </div>
                 <div className="space-y-4">
-                  {SUPPORTING_INTERNSHIPS.map((role) => (
-                    <div
+                  {SUPPORTING_INTERNSHIPS.map((role, idx) => (
+                    <Reveal
                       key={role.id}
+                      delay={idx * 0.05}
+                      viewportRoot={isSplitMode ? scrollContainerRef : undefined}
+                    >
+                    <div
                       className="flex flex-col justify-between gap-4 border border-[var(--border-hairline)] bg-[var(--bg-primary)] p-6 sm:flex-row sm:items-center"
                     >
                       <div className="space-y-1">
@@ -409,6 +430,7 @@ export function JourneySection() {
                         </a>
                       )}
                     </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>

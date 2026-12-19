@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { PROFILE } from "@/content/profile";
 
@@ -10,7 +11,7 @@ export function EducationSection() {
       className="border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 items-baseline gap-6 lg:grid-cols-12">
+        <Reveal className="grid grid-cols-1 items-baseline gap-6 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionEyebrow label="EDUCATION" />
             <h2 className="font-serif-display mt-2.5 text-2xl tracking-[-0.02em] text-[var(--ink-primary)] sm:text-3xl">
@@ -44,7 +45,7 @@ export function EducationSection() {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

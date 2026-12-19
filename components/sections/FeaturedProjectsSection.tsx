@@ -101,11 +101,12 @@ export function FeaturedProjectsSection() {
                         isReversed ? "lg:order-2" : "lg:order-1"
                       }`}
                     >
-                      <div className="space-y-5 lg:sticky lg:top-24">
-                        <Link
-                          href={`/work/${project.slug}`}
-                          className="group block overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-elevated)] transition-colors hover:border-[var(--ink-primary)]"
-                        >
+                      <div className="lg:sticky lg:top-24">
+                        <Reveal className="space-y-5">
+                          <Link
+                            href={`/work/${project.slug}`}
+                            className="group block overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-elevated)] transition-all duration-300 hover:border-[var(--ink-primary)] active:scale-[0.99]"
+                          >
                           <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5">
                             <div className="flex items-center gap-1.5" aria-hidden="true">
                               <span className="h-2 w-2 rounded-full bg-black/20" />
@@ -154,6 +155,7 @@ export function FeaturedProjectsSection() {
                             className="shrink-0 self-start sm:self-auto"
                           />
                         </div>
+                        </Reveal>
                       </div>
                     </div>
 
@@ -255,10 +257,10 @@ export function FeaturedProjectsSection() {
                 </span>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+              <Reveal className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
                 <Link
                   href="/work/drdo-dams"
-                  className="group block overflow-hidden border border-[var(--border-hairline)] bg-[#111111] lg:col-span-6"
+                  className="group block overflow-hidden border border-[var(--border-hairline)] bg-[#111111] transition-transform duration-300 active:scale-[0.99] lg:col-span-6"
                 >
                   <div className="relative aspect-[2/1] w-full overflow-hidden">
                     <Image
@@ -310,7 +312,7 @@ export function FeaturedProjectsSection() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             </div>
           );
         })()}
@@ -330,10 +332,11 @@ export function FeaturedProjectsSection() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {ADDITIONAL_PROJECTS.map((item) => (
-              <div
+            {ADDITIONAL_PROJECTS.map((item, idx) => (
+              <Reveal
                 key={item.id}
-                className="flex flex-col justify-between border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6"
+                delay={idx * 0.06}
+                className="flex flex-col justify-between border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 transition-transform duration-300 active:scale-[0.99]"
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -402,7 +405,7 @@ export function FeaturedProjectsSection() {
                     )}
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
