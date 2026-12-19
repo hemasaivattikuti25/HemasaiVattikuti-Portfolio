@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title desc">
+  <title id="title">DRDO DAMS Sanitized 3-Node MongoDB Replica Set Topology</title>
+  <desc id="desc">Public non-classified architectural diagram showing Nginx Gateway, FastAPI Service with Motor Async, DatabaseManager with rs0 connection and standalone fallback, and 3 MongoDB containers (mongo1 primary, mongo2 secondary, mongo3 secondary) using simulated dataset records.</desc>
+  <rect width="1200" height="750" fill="#111111"/>
+  <g opacity="0.14" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="150" x2="1200" y2="150"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="200" y1="0" x2="200" y2="750"/>
+    <line x1="400" y1="0" x2="400" y2="750"/>
+    <line x1="600" y1="0" x2="600" y2="750"/>
+    <line x1="800" y1="0" x2="800" y2="750"/>
+    <line x1="1000" y1="0" x2="1000" y2="750"/>
+  </g>
+
+  <!-- Header bar -->
+  <rect x="48" y="42" width="1104" height="58" fill="#1A1A1A" stroke="#2D2D2A"/>
+  <circle cx="82" cy="71" r="6" fill="#D4FF3F"/>
+  <text x="104" y="76" fill="#F8F7F2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">DRDO DAMS v3.0 · SANITIZED DEMONSTRATION TOPOLOGY (NON-CLASSIFIED)</text>
+  <text x="1126" y="76" text-anchor="end" fill="#A8A7A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">DOCKER COMPOSE · RS0</text>
+
+  <!-- Left Client / Nginx -->
+  <rect x="64" y="160" width="220" height="164" fill="#181816" stroke="#363632" stroke-width="1.5"/>
+  <text x="86" y="194" fill="#D4FF3F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.6">01 · GATEWAY</text>
+  <text x="86" y="232" fill="#F8F7F2" font-family="Georgia, serif" font-size="28">Nginx Proxy</text>
+  <text x="86" y="264" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="14">Serves client UI bundle</text>
+  <text x="86" y="286" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="14">Routes /api &amp; /health</text>
+
+  <!-- Middle FastAPI + DatabaseManager -->
+  <rect x="356" y="140" width="290" height="204" fill="#181816" stroke="#D4FF3F" stroke-width="1.5"/>
+  <text x="380" y="176" fill="#D4FF3F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.6">02 · APPLICATION</text>
+  <text x="380" y="214" fill="#F8F7F2" font-family="Georgia, serif" font-size="28">FastAPI + Motor</text>
+  <text x="380" y="246" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="14">bcrypt · JWT · SlowAPI</text>
+  <text x="380" y="270" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="14">60s TTL Analytics Cache</text>
+  <text x="380" y="294" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="14">30s Topology Health Task</text>
+
+  <rect x="356" y="388" width="290" height="142" fill="#181816" stroke="#363632" stroke-width="1.5"/>
+  <text x="380" y="422" fill="#F8F7F2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.6">03 · CLIENT ROUTING</text>
+  <text x="380" y="456" fill="#F8F7F2" font-family="Georgia, serif" font-size="24">DatabaseManager</text>
+  <text x="380" y="486" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">Primary URI: replicaSet=rs0</text>
+  <text x="380" y="508" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">Startup fallback: mongo1 standalone</text>
+
+  <!-- Right 3-Node MongoDB Replica Set Box -->
+  <rect x="720" y="132" width="416" height="470" fill="#141413" stroke="#2D2D2A" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="744" y="164" fill="#D4FF3F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.8">04 · NATIVE MONGODB REPLICA SET (rs0)</text>
+
+  <!-- Primary -->
+  <rect x="748" y="188" width="360" height="106" fill="#1E1F1B" stroke="#D4FF3F" stroke-width="1.5"/>
+  <text x="772" y="218" fill="#D4FF3F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">PRIMARY · PRIORITY 3</text>
+  <text x="772" y="250" fill="#F8F7F2" font-family="Georgia, serif" font-size="25">mongo1:27017</text>
+  <text x="772" y="274" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">Read/Write · Aggregation Pipelines · Oplog Source</text>
+
+  <!-- Secondary 1 -->
+  <rect x="748" y="318" width="360" height="104" fill="#181816" stroke="#363632" stroke-width="1.5"/>
+  <text x="772" y="348" fill="#F8F7F2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">SECONDARY · PRIORITY 2</text>
+  <text x="772" y="380" fill="#F8F7F2" font-family="Georgia, serif" font-size="25">mongo2:27017</text>
+  <text x="772" y="404" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">Async Oplog Sync · Native Election Voter</text>
+
+  <!-- Secondary 2 -->
+  <rect x="748" y="446" width="360" height="104" fill="#181816" stroke="#363632" stroke-width="1.5"/>
+  <text x="772" y="476" fill="#F8F7F2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">SECONDARY · PRIORITY 1</text>
+  <text x="772" y="508" fill="#F8F7F2" font-family="Georgia, serif" font-size="25">mongo3:27017</text>
+  <text x="772" y="532" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">Async Oplog Sync · Majority Quorum (2 of 3)</text>
+
+  <!-- Init box -->
+  <rect x="64" y="388" width="220" height="142" fill="#181816" stroke="#363632" stroke-width="1.5"/>
+  <text x="86" y="422" fill="#A8A7A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.5">BOOTSTRAP</text>
+  <text x="86" y="456" fill="#F8F7F2" font-family="Georgia, serif" font-size="24">mongo-init</text>
+  <text x="86" y="486" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">One-shot rs.initiate()</text>
+  <text x="86" y="508" fill="#A8A7A1" font-family="system-ui, sans-serif" font-size="13.5">Simulated equipment seed</text>
+
+  <!-- Connectors -->
+  <g stroke="#D4FF3F" stroke-width="2" fill="none">
+    <path d="M 284 242 L 356 242"/>
+    <path d="M 501 344 L 501 388"/>
+    <path d="M 646 458 L 720 458"/>
+  </g>
+  <g stroke="#A8A7A1" stroke-width="1.5" stroke-dasharray="5 4" fill="none">
+    <path d="M 928 294 L 928 318"/>
+    <path d="M 928 422 L 928 446"/>
+  </g>
+
+  <!-- Footer disclaimer -->
+  <rect x="48" y="644" width="1104" height="62" fill="#1A1A1A" stroke="#2D2D2A"/>
+  <text x="600" y="680" text-anchor="middle" fill="#A8A7A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    SCOPE NOTICE: Demonstration prototype built with simulated inventory data. Excludes internal laboratory networks and operational defence systems.
+  </text>
+</svg>

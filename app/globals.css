@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: var(--accent-lime-ink);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 3px;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Editorial scrollbar for fixed-split timeline panel */
+@media (min-width: 1024px) {
+  .journey-scroll-panel {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(21, 21, 21, 0.25) transparent;
+  }
+
+  .journey-scroll-panel::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .journey-scroll-panel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .journey-scroll-panel::-webkit-scrollbar-thumb {
+    background-color: rgba(21, 21, 21, 0.2);
+    border-radius: 9999px;
+  }
+
+  .journey-scroll-panel::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(21, 21, 21, 0.42);
+  }
+}
+
+/* Portrait bottom dissolve into warm paper canvas */
+.portrait-fade-mask {
+  mask-image: linear-gradient(to bottom, black 50%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, rgba(0, 0, 0, 0.72) 72%, transparent 98%);
+}
+
+/* Calm horizontal marquee strip behind hero upper canvas */
+@keyframes heroReelScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-reel-track {
+  display: flex;
+  width: max-content;
+  animation: heroReelScroll 46s linear infinite;
+}
+
+.hero-reel-track:hover {
+  animation-play-state: paused;
+}
+
+/* Architecture packet flow pulse */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flow-connector-animated {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-reel-track,
+  .flow-connector-animated {
+    animation: none !important;
+  }
+}

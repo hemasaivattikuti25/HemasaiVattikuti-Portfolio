@@ -1,0 +1,19 @@
+:root {
+  --bg-primary: #f5f3ee;
+  --bg-elevated: #faf9f5;
+  --bg-subtle: #ece9e1;
+  --bg-dark: #111111;
+  --bg-dark-elevated: #191918;
+
+  --ink-primary: #151515;
+  --ink-secondary: #666660;
+  --ink-light: #f8f7f2;
+  --ink-light-muted: rgba(248, 247, 242, 0.68);
+
+  --accent-lime: #d4ff3f;
+  --accent-lime-ink: #111111;
+
+  --border-hairline: rgba(21, 21, 21, 0.11);
+  --border-hairline-strong: rgba(21, 21, 21, 0.22);
+  --border-dark: rgba(248, 247, 242, 0.14);
+}
