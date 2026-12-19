@@ -42,12 +42,15 @@ export function ArchitectureFlow({
         </span>
       </div>
 
-      {/* Interactive horizontal flow on desktop, clean vertical flow on mobile */}
-      <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:flex lg:flex-wrap lg:items-stretch lg:gap-0">
+      {/* Interactive horizontal flow on desktop, vertical animated flow on mobile/tablet */}
+      <div className="mt-6 flex flex-col lg:flex-row lg:flex-wrap lg:items-stretch lg:gap-0">
         {stages.map((stage, idx) => {
           const isSelected = stage.id === activeId;
           return (
-            <div key={stage.id} className="flex items-center lg:flex-1 lg:min-w-[140px]">
+            <div
+              key={stage.id}
+              className="flex flex-col items-stretch lg:min-w-[140px] lg:flex-1 lg:flex-row lg:items-center"
+            >
               <button
                 type="button"
                 onClick={() => setActiveId(stage.id)}
@@ -86,25 +89,49 @@ export function ArchitectureFlow({
               </button>
 
               {idx < stages.length - 1 && (
-                <div className="hidden lg:flex w-6 shrink-0 items-center justify-center" aria-hidden="true">
-                  <svg viewBox="0 0 24 12" className="h-3 w-6 overflow-visible">
-                    <line
-                      x1="0"
-                      y1="6"
-                      x2="19"
-                      y2="6"
-                      stroke={isDark ? "rgba(248,247,242,0.4)" : "rgba(21,21,21,0.35)"}
-                      strokeWidth="1.2"
-                      className="flow-connector-animated"
-                    />
-                    <polyline
-                      points="16,2 21,6 16,10"
-                      fill="none"
-                      stroke={isDark ? "rgba(248,247,242,0.55)" : "rgba(21,21,21,0.5)"}
-                      strokeWidth="1.2"
-                    />
-                  </svg>
-                </div>
+                <>
+                  {/* Vertical animated packet connector for mobile/tablet */}
+                  <div className="flex h-6 w-full items-center justify-center lg:hidden" aria-hidden="true">
+                    <svg viewBox="0 0 12 24" className="h-6 w-3 overflow-visible">
+                      <line
+                        x1="6"
+                        y1="0"
+                        x2="6"
+                        y2="18"
+                        stroke={isDark ? "rgba(248,247,242,0.45)" : "rgba(21,21,21,0.38)"}
+                        strokeWidth="1.2"
+                        className="flow-connector-animated"
+                      />
+                      <polyline
+                        points="2,15 6,20 10,15"
+                        fill="none"
+                        stroke={isDark ? "rgba(248,247,242,0.6)" : "rgba(21,21,21,0.52)"}
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Horizontal animated packet connector for desktop */}
+                  <div className="hidden w-6 shrink-0 items-center justify-center lg:flex" aria-hidden="true">
+                    <svg viewBox="0 0 24 12" className="h-3 w-6 overflow-visible">
+                      <line
+                        x1="0"
+                        y1="6"
+                        x2="19"
+                        y2="6"
+                        stroke={isDark ? "rgba(248,247,242,0.4)" : "rgba(21,21,21,0.35)"}
+                        strokeWidth="1.2"
+                        className="flow-connector-animated"
+                      />
+                      <polyline
+                        points="16,2 21,6 16,10"
+                        fill="none"
+                        stroke={isDark ? "rgba(248,247,242,0.55)" : "rgba(21,21,21,0.5)"}
+                        strokeWidth="1.2"
+                      />
+                    </svg>
+                  </div>
+                </>
               )}
             </div>
           );

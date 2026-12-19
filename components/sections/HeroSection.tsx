@@ -20,16 +20,16 @@ export function HeroSection() {
       id="top"
       className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] pt-6 pb-14 sm:pt-8 sm:pb-20 lg:pb-24"
     >
-      {/* Subtle horizontal product reel behind upper portrait edge */}
+      {/* Subtle horizontal product reel across all viewports */}
       <div
-        className="pointer-events-none relative mx-auto mb-5 hidden overflow-hidden opacity-85 sm:block"
+        className="pointer-events-none relative mx-auto mb-4 overflow-hidden opacity-90 sm:mb-5 sm:opacity-85"
         aria-hidden="true"
       >
-        <div className="hero-reel-track gap-5 px-4">
+        <div className="hero-reel-track gap-3 px-3 sm:gap-5 sm:px-4">
           {[...REEL_ITEMS, ...REEL_ITEMS].map((item, idx) => (
             <div
               key={`${item.label}-${idx}`}
-              className="relative h-28 w-52 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-elevated)] shadow-xs lg:h-32 lg:w-60"
+              className="relative h-20 w-36 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-elevated)] shadow-xs sm:h-28 sm:w-52 lg:h-32 lg:w-60"
             >
               <Image
                 src={item.src}
@@ -37,14 +37,14 @@ export function HeroSection() {
                 fill
                 loading="eager"
                 unoptimized={item.src.endsWith(".svg")}
-                sizes="240px"
+                sizes="(max-width: 640px) 144px, 240px"
                 className="object-cover object-top"
               />
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[var(--bg-primary)] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[var(--bg-primary)] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[var(--bg-primary)] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[var(--bg-primary)] to-transparent sm:w-24" />
       </div>
 
       <div className="relative mx-auto max-w-[1360px] px-4 sm:px-8">
@@ -81,7 +81,7 @@ export function HeroSection() {
                 {PROFILE.hero.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-center gap-2">
                     <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-lime)] ring-1 ring-black/40"
+                      className="status-dot-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-lime)] ring-1 ring-black/40"
                       aria-hidden="true"
                     />
                     <span>{highlight}</span>
@@ -184,10 +184,10 @@ export function HeroSection() {
           </span>
           <a
             href="#journey"
-            className="font-mono-label hidden shrink-0 items-center gap-1.5 uppercase tracking-[0.14em] text-[var(--ink-primary)] hover:opacity-70 sm:inline-flex"
+            className="font-mono-label inline-flex shrink-0 items-center gap-1.5 uppercase tracking-[0.14em] text-[var(--ink-primary)] hover:opacity-70"
           >
             <span>Scroll</span>
-            <ArrowDown className="h-3 w-3" aria-hidden="true" />
+            <ArrowDown className="scroll-arrow-float h-3 w-3" aria-hidden="true" />
           </a>
         </div>
       </div>

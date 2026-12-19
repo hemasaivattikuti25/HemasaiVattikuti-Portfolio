@@ -80,11 +80,46 @@
 .hero-reel-track {
   display: flex;
   width: max-content;
-  animation: heroReelScroll 46s linear infinite;
+  will-change: transform;
+  animation: heroReelScroll 30s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .hero-reel-track {
+    animation-duration: 46s;
+  }
 }
 
 .hero-reel-track:hover {
   animation-play-state: paused;
+}
+
+@keyframes gentleBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+
+.scroll-arrow-float {
+  animation: gentleBob 2.4s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 255, 63, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(212, 255, 63, 0);
+  }
+}
+
+.status-dot-pulse {
+  animation: statusPulse 2.6s ease-out infinite;
 }
 
 /* Architecture packet flow pulse */
@@ -104,7 +139,9 @@
     scroll-behavior: auto;
   }
   .hero-reel-track,
-  .flow-connector-animated {
+  .flow-connector-animated,
+  .scroll-arrow-float,
+  .status-dot-pulse {
     animation: none !important;
   }
 }

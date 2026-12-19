@@ -47,7 +47,7 @@ export function Navbar() {
 
           <div className="hidden items-center gap-2 lg:flex">
             <span
-              className="h-2 w-2 rounded-full bg-[var(--accent-lime)] ring-1 ring-[var(--ink-primary)]/40"
+              className="status-dot-pulse h-2 w-2 rounded-full bg-[var(--accent-lime)] ring-1 ring-[var(--ink-primary)]/40"
               aria-hidden="true"
             />
             <span className="font-mono-label text-xs font-medium uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
@@ -122,13 +122,13 @@ export function Navbar() {
       <div
         id="mobile-navigation-drawer"
         className={`overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-primary)] transition-all duration-300 md:hidden ${
-          menuOpen ? "max-h-96 opacity-100" : "pointer-events-none max-h-0 border-t-0 opacity-0"
+          menuOpen ? "max-h-[520px] opacity-100" : "pointer-events-none max-h-0 border-t-0 opacity-0"
         }`}
       >
         <div className="mx-auto max-w-[1360px] space-y-1 px-4 py-5">
-          <div className="mb-3 flex items-center gap-2 pb-3 border-b border-[var(--border-hairline)]">
+          <div className="mb-3 flex items-center gap-2 border-b border-[var(--border-hairline)] pb-3">
             <span
-              className="h-2 w-2 rounded-full bg-[var(--accent-lime)] ring-1 ring-[var(--ink-primary)]/40"
+              className="status-dot-pulse h-2 w-2 rounded-full bg-[var(--accent-lime)] ring-1 ring-[var(--ink-primary)]/40"
               aria-hidden="true"
             />
             <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">

@@ -115,7 +115,7 @@ export function FeaturedProjectsSection() {
                             <span className="font-mono-label text-[10px] tracking-[0.08em] text-[var(--ink-secondary)]">
                               {project.liveUrl.replace("https://", "")}
                             </span>
-                            <span className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--ink-primary)] opacity-0 transition-opacity group-hover:opacity-100">
+                            <span className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--ink-primary)] opacity-80 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">
                               Case study →
                             </span>
                           </div>
