@@ -27,10 +27,14 @@ function getCanonicalPersonNode() {
       name: "Target Corporation India"
     },
     hasOccupation: {
-      "@type": "Role",
-      roleName: "Tech Apprentice @ Target",
+      "@type": "Occupation",
+      name: "Tech Apprentice @ Target",
       description:
-        "Software Engineer focused on backend engineering, distributed systems and applied AI applications."
+        "Software Engineer focused on backend engineering, distributed systems and applied AI applications.",
+      occupationLocation: {
+        "@type": "Country",
+        name: PROFILE.location
+      }
     },
     homeLocation: {
       "@type": "Country",
