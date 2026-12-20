@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s | Hemasai Vattikuti"
   },
   description:
-    "Hemasai Vattikuti — Software Engineer, Applied AI & Product Builder. Engineering intelligence and reliable systems. Tech Apprentice @ Target, former DRDO Project Intern, builder of getArole.in and Mithra Life OS.",
+    "Hemasai Vattikuti — Tech Apprentice @ Target (Target Corporation India). Software Engineer & Applied AI Product Builder behind getArole.in, Mithra Life OS, Orion Movers and DRDL-DRDO DAMS.",
   keywords: [
     "Hemasai Vattikuti",
     "Software Engineer",
@@ -61,14 +61,14 @@ export const metadata: Metadata = {
     url: PROFILE.portfolioUrls.primary,
     title: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
     description:
-      "I build intelligent software, engineer reliable systems, and transform complex ideas into products that solve real-world problems.",
+      "Tech Apprentice @ Target (Target Corporation India). Software engineer and product builder focused on backend systems and applied AI — creator of getArole.in and Mithra Life OS.",
     siteName: "Hemasai Vattikuti"
   },
   twitter: {
     card: "summary_large_image",
     title: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
     description:
-      "I build intelligent software, engineer reliable systems, and transform complex ideas into products that solve real-world problems."
+      "Tech Apprentice @ Target (Target Corporation India). Software engineer and product builder focused on backend systems and applied AI — creator of getArole.in and Mithra Life OS."
   },
   robots: {
     index: true,

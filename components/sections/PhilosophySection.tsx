@@ -17,7 +17,7 @@ export function PhilosophySection() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-5 lg:max-w-md lg:justify-self-end">
-            Working heuristics shaped by maintaining live products and high-availability backend infrastructure.
+            Working heuristics shaped by maintaining live products and high-availability backend systems.
           </p>
         </div>
 

@@ -7,7 +7,7 @@ Instagram: https://www.instagram.com/hemasai_25
 Contact: hemasaivattikuti2727@gmail.com
 
 ## Entity & Professional Overview
-- Who is Hemasai Vattikuti? Hemasai Vattikuti is a software engineer based in India working across backend engineering, distributed systems, and applied AI applications.
+- Who is Hemasai Vattikuti? Hemasai Vattikuti is a software engineer based in India currently working as a Tech Apprentice at Target Corporation India, specializing in backend engineering, distributed systems, and applied AI applications.
 - Current role: Tech Apprentice @ Target (Target Corporation India).
 - Past internship: Project Intern — Backend & Distributed Systems at DRDL, DRDO (Ministry of Defence, Government of India, Hyderabad, August – November 2025).
 - Commercial delivery: Sole Full-Stack Developer for Orion Movers in New Zealand (June – July 2026).

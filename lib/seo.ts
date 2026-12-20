@@ -21,7 +21,7 @@ function getCanonicalPersonNode() {
     email: `mailto:${PROFILE.email}`,
     jobTitle: PROFILE.positioning,
     description:
-      "Hemasai Vattikuti is a software engineer focused on backend systems, distributed infrastructure and applied AI applications, working as a Tech Apprentice at Target Corporation India, former DRDL-DRDO Project Intern, and builder of getArole.in and Mithra Life OS.",
+      "Hemasai Vattikuti is a Tech Apprentice at Target Corporation India and software engineer focused on backend systems, distributed databases and applied AI applications, former DRDL-DRDO Project Intern, and builder of getArole.in and Mithra Life OS.",
     worksFor: {
       "@type": "Organization",
       name: "Target Corporation India"

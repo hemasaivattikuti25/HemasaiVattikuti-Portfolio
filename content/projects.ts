@@ -642,7 +642,7 @@ const DRDO_DAMS_PROJECT: FeaturedProject = {
   ],
   caseStudy: {
     overview:
-      "DRDO DAMS is a demonstration asset-management and equipment requisition system engineered during my Project Internship at the Defence Research and Development Laboratory (DRDL, DRDO) in Hyderabad. The public codebase operates purely on simulated inventory and requisition data to model high-availability database replication and backend workflows without exposing confidential infrastructure.",
+      "DRDO DAMS is a demonstration asset-management and equipment requisition system engineered during my Project Internship at the Defence Research and Development Laboratory (DRDL, DRDO) in Hyderabad. The public codebase operates purely on simulated inventory and requisition data to model high-availability database replication and backend workflows without exposing confidential defence systems.",
     problemMotivation:
       "Single-instance databases create a single point of failure for inventory tracking and internal requisition workflows. The project focused on learning how multi-node MongoDB replica sets, Docker networking, asynchronous FastAPI handlers and aggregation pipelines work together under simulated node loss.",
     roleContributions: [

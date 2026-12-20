@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Experience & Engineering Journey | ${PROFILE.name}`,
     description:
-      "Career timeline across DRDO defence research infrastructure, independent commercial delivery, AI products and Target Corporation India.",
+      "Career timeline featuring current Tech Apprentice role at Target Corporation India, AI products (getArole.in, Mithra Life OS), Orion Movers NZ and DRDO backend systems internship.",
     url,
     siteName: PROFILE.name,
     type: "website",

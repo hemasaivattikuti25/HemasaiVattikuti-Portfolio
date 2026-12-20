@@ -28,7 +28,7 @@ export const PROFILE: ProfileData = {
     designation: "SOFTWARE ENGINEER · APPLIED AI · PRODUCT BUILDER",
     tagline: "Engineering intelligence. Building what comes next.",
     description:
-      "I build intelligent software, engineer reliable systems, and transform complex ideas into products that solve real-world problems.",
+      "I'm currently a Tech Apprentice at Target Corporation India, building software at the intersection of backend systems, applied AI and practical product engineering.",
     highlights: [
       targetStatus,
       "Former DRDO Project Intern",
@@ -45,9 +45,9 @@ export const PROFILE: ProfileData = {
     eyebrow: "ABOUT ME",
     heading: "Thoughtful engineering, built to hold up in the real world.",
     paragraphs: [
-      "I'm Hemasai Vattikuti, a software engineer and product builder focused on intelligent software, dependable backend systems and applied AI.",
-      "My work spans database availability and backend architecture at DRDL, DRDO, independent commercial full-stack delivery for Orion Movers in New Zealand, and building live software products including getArole.in and Mithra Life OS.",
-      "I'm currently a Tech Apprentice at Target Corporation India while refining how I design reliable, useful software systems."
+      "I'm Hemasai Vattikuti, a software engineer currently working as a Tech Apprentice at Target Corporation India, building intelligent products and dependable backend systems.",
+      "Prior to Target, my engineering work spanned database availability and backend architecture at DRDL, DRDO, independent commercial full-stack delivery for Orion Movers in New Zealand, and building live software products including getArole.in and Mithra Life OS.",
+      "At Target Corporation India, I am continuing my professional growth across production software engineering, reliable system design and applied AI."
     ]
   },
   education: {

@@ -69,7 +69,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
   },
   {
     id: "infra-tools",
-    title: "Infrastructure & Developer Tools",
+    title: "Cloud, Containers & Developer Tools",
     summary:
       "Containerising multi-service stacks and shipping production web apps across cloud PaaS and static edge deployments.",
     items: [
