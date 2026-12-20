@@ -103,7 +103,8 @@ function getWebSiteNode() {
     "@type": "WebSite",
     "@id": SEO_IDS.website,
     url: BASE_URL,
-    name: "Hemasai Vattikuti — Software Engineering Portfolio",
+    name: PROFILE.name,
+    alternateName: "HEMASAI.",
     description:
       "Portfolio and engineering case studies of Hemasai Vattikuti — Software Engineer, Applied AI & Product Builder.",
     publisher: { "@id": SEO_IDS.person },
