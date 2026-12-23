@@ -2,7 +2,7 @@ import { PROFILE } from "@/content/profile";
 import { ALL_CASE_STUDIES } from "@/content/projects";
 import type { MetadataRoute } from "next";
 
-const LAST_MODIFIED = new Date("2026-12-20T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-23T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = PROFILE.portfolioUrls.primary;

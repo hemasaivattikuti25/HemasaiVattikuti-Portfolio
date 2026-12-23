@@ -27,7 +27,7 @@ const newsreaderSerif = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.portfolioUrls.primary),
   title: {
-    default: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
+    default: "Hemasai Vattikuti | Tech Apprentice @ Target · Software Engineer",
     template: "%s | Hemasai Vattikuti"
   },
   description:
@@ -59,14 +59,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: PROFILE.portfolioUrls.primary,
-    title: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
+    title: "Hemasai Vattikuti | Tech Apprentice @ Target · Software Engineer",
     description:
       "Tech Apprentice @ Target (Target Corporation India). Software engineer and product builder focused on backend systems and applied AI — creator of getArole.in and Mithra Life OS.",
     siteName: "Hemasai Vattikuti"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
+    title: "Hemasai Vattikuti | Tech Apprentice @ Target · Software Engineer",
     description:
       "Tech Apprentice @ Target (Target Corporation India). Software engineer and product builder focused on backend systems and applied AI — creator of getArole.in and Mithra Life OS."
   },

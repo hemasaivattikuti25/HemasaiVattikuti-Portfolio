@@ -110,7 +110,7 @@ function getWebSiteNode() {
     name: PROFILE.name,
     alternateName: "HEMASAI.",
     description:
-      "Portfolio and engineering case studies of Hemasai Vattikuti — Software Engineer, Applied AI & Product Builder.",
+      "Portfolio and engineering case studies of Hemasai Vattikuti — Tech Apprentice @ Target, Software Engineer & Applied AI Product Builder.",
     publisher: { "@id": SEO_IDS.person },
     inLanguage: "en"
   };
@@ -141,7 +141,7 @@ export function buildHomeJsonLd() {
         "@type": "ProfilePage",
         "@id": `${BASE_URL}/#profilepage`,
         url: BASE_URL,
-        name: "Hemasai Vattikuti | Software Engineer · Applied AI · Product Builder",
+        name: "Hemasai Vattikuti | Tech Apprentice @ Target · Software Engineer",
         isPartOf: { "@id": SEO_IDS.website },
         mainEntity: { "@id": SEO_IDS.person },
         inLanguage: "en"
