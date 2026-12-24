@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const EARLIER_INTERNSHIPS_ID = "earlier-internships";
 
-export function JourneySection() {
+export function JourneySection({ detailed = false }: { detailed?: boolean }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>(JOURNEY_MILESTONES[0]?.id ?? "");
   const [isSplitMode, setIsSplitMode] = useState(false);
@@ -117,7 +117,9 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] py-16 sm:py-24 lg:py-24"
+      className={`border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] ${
+        detailed ? "py-16 sm:py-24 lg:py-24" : "py-12 sm:py-16 lg:py-16"
+      }`}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
@@ -239,7 +241,7 @@ export function JourneySection() {
                     />
 
                     <article
-                      className={`border p-6 sm:p-8 ${
+                      className={`border ${detailed ? "p-6 sm:p-8" : "p-5 sm:p-6"} ${
                         item.isCurrent
                           ? "border-[var(--ink-primary)] bg-[var(--bg-dark)] text-[var(--ink-light)]"
                           : "border-[var(--border-hairline)] bg-[var(--bg-primary)] text-[var(--ink-primary)]"
@@ -297,7 +299,7 @@ export function JourneySection() {
                         {item.summary}
                       </p>
 
-                      {item.highlights.length > 0 && (
+                      {detailed && item.highlights.length > 0 && (
                         <ul
                           className={`mt-4 space-y-2 border-t pt-4 text-sm leading-relaxed ${
                             item.isCurrent
@@ -322,8 +324,8 @@ export function JourneySection() {
                       )}
 
                       {item.stack && item.stack.length > 0 && (
-                        <div className="mt-5 flex flex-wrap gap-1.5">
-                          {item.stack.map((tech) => (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {(detailed ? item.stack : item.stack.slice(0, 4)).map((tech) => (
                             <span
                               key={tech}
                               className="font-mono-label border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[10px] text-[var(--ink-secondary)]"
@@ -402,7 +404,9 @@ export function JourneySection() {
                       viewportRoot={isSplitMode ? scrollContainerRef : undefined}
                     >
                     <div
-                      className="flex flex-col justify-between gap-4 border border-[var(--border-hairline)] bg-[var(--bg-primary)] p-6 sm:flex-row sm:items-center"
+                      className={`flex flex-col justify-between gap-3 border border-[var(--border-hairline)] bg-[var(--bg-primary)] sm:flex-row sm:items-center ${
+                        detailed ? "p-6 gap-4" : "p-4 sm:p-5"
+                      }`}
                     >
                       <div className="space-y-1">
                         <div className="font-mono-label flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
@@ -410,12 +414,14 @@ export function JourneySection() {
                           <span aria-hidden="true">·</span>
                           <span>{role.division}</span>
                         </div>
-                        <h4 className="font-serif-display text-2xl text-[var(--ink-primary)]">
+                        <h4 className="font-serif-display text-xl text-[var(--ink-primary)] sm:text-2xl">
                           {role.organization} — {role.role}
                         </h4>
-                        <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-                          {role.summary}
-                        </p>
+                        {detailed && (
+                          <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+                            {role.summary}
+                          </p>
+                        )}
                       </div>
 
                       {role.documentUrl && (

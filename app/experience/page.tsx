@@ -84,7 +84,7 @@ export default function ExperiencePage() {
           </header>
         </div>
 
-        <JourneySection />
+        <JourneySection detailed />
       </main>
 
       <ContactFooter />

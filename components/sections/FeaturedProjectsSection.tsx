@@ -1,11 +1,9 @@
-import { ArchitectureFlow } from "@/components/architecture/ArchitectureFlow";
 import { Reveal } from "@/components/motion/Reveal";
 import { PillButton } from "@/components/ui/PillButton";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import {
   ADDITIONAL_PROJECTS,
-  ALL_CASE_STUDIES,
-  FEATURED_PROJECTS
+  ALL_CASE_STUDIES
 } from "@/content/projects";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
@@ -15,20 +13,19 @@ export function FeaturedProjectsSection() {
   return (
     <section
       id="work"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] py-20 sm:py-28 lg:py-32"
+      className="border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Section header */}
-        <div className="grid grid-cols-1 gap-6 border-b border-[var(--border-hairline)] pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-4 border-b border-[var(--border-hairline)] pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionEyebrow label="SELECTED PRODUCTS & SYSTEMS" />
-            <h2 className="font-serif-display mt-4 text-[clamp(2.25rem,5vw,4.25rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--ink-primary)]">
+            <h2 className="font-serif-display mt-3 text-[clamp(2.1rem,4.5vw,3.85rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--ink-primary)]">
               Work built for real users.
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-5 lg:max-w-md lg:justify-self-end">
-            Three user-facing software products plus an internal distributed-systems internship build — each paired with verified implementation notes and architecture flows.
-            {" "}
+            Live screenshots, demonstrated outcomes and concise overviews. Open any case study for animated architecture diagrams and system trade-offs.{" "}
             <Link
               href="/work"
               className="font-medium text-[var(--ink-primary)] underline underline-offset-4 hover:opacity-75"
@@ -38,53 +35,166 @@ export function FeaturedProjectsSection() {
           </p>
         </div>
 
-        {/* 3 Large-format varied editorial showcases */}
-        <div className="divide-y divide-[var(--border-hairline)]">
-          {FEATURED_PROJECTS.map((project, index) => {
-            const isReversed = index === 1;
-            const isCommercial = index === 2;
+        {/* 2x2 Editorial Grid across all 4 flagship builds */}
+        <div className="grid grid-cols-1 border-l border-[var(--border-hairline)] lg:grid-cols-2">
+          {ALL_CASE_STUDIES.map((project, index) => {
+            const visibleResults = project.caseStudy.performanceOutcomes.slice(0, 2);
+            const visibleStack = project.stack.slice(0, 4);
+            const remainingStackCount = Math.max(
+              0,
+              project.stack.length - visibleStack.length
+            );
+            const domainLabel =
+              project.slug === "drdo-dams"
+                ? "drdl-drdo · 3-node rs0 prototype"
+                : project.liveUrl
+                    .replace(/^https?:\/\/(www\.)?/, "")
+                    .split("/")[0];
 
             return (
-              <article key={project.slug} className="py-16 sm:py-24">
+              <article
+                key={project.slug}
+                className="flex flex-col justify-between border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] p-5 sm:p-8"
+              >
                 <div>
-                  {/* Top metadata strip */}
-                  <div className="flex flex-wrap items-baseline justify-between gap-4">
-                    <div className="flex items-baseline gap-4 sm:gap-6">
-                      <span className="font-serif-display text-5xl leading-none tracking-[-0.04em] text-[var(--ink-secondary)]/55 sm:text-7xl">
-                        {project.number}.
+                  {/* Metadata & Status Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-mono-label flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)] sm:text-[11px]">
+                      <span className="font-semibold text-[var(--ink-primary)]">
+                        {project.number}
                       </span>
-                      <div>
-                        <div className="font-mono-label flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
-                          <span>{project.category}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{project.duration}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.category}</span>
+                    </div>
+                    <span className="font-mono-label inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[var(--ink-primary)]">
+                      {project.status === "Live" && (
+                        <span
+                          className="status-dot-pulse h-1.5 w-1.5 rounded-full bg-[var(--accent-lime)] ring-1 ring-black/40"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{project.status}</span>
+                    </span>
+                  </div>
+
+                  {/* Clickable Product Screenshot */}
+                  <Reveal delay={index * 0.04} className="mt-4">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="group block overflow-hidden border border-[var(--border-hairline-strong)] bg-[#111111] transition-transform duration-300 active:scale-[0.99]"
+                    >
+                      <div className="flex items-center justify-between border-b border-white/10 bg-[#181818] px-3 py-2 text-[10px] text-white/60">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                          <span className="h-2 w-2 rounded-full bg-white/25" />
+                          <span className="h-2 w-2 rounded-full bg-white/25" />
+                          <span className="h-2 w-2 rounded-full bg-white/25" />
                         </div>
-                        <h3 className="font-serif-display mt-1.5 text-3xl tracking-[-0.025em] text-[var(--ink-primary)] sm:text-5xl">
-                          {project.name}
-                        </h3>
+                        <span className="font-mono-label truncate pl-3 text-[10px]">
+                          {domainLabel}
+                        </span>
+                        <ArrowUpRight
+                          className="h-3 w-3 shrink-0 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                          aria-hidden="true"
+                        />
                       </div>
+
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                        <Image
+                          src={project.screenshot}
+                          alt={project.screenshotAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 46vw"
+                          className={`transition-transform duration-700 ease-out group-hover:scale-[1.02] ${
+                            project.slug === "drdo-dams"
+                              ? "object-cover object-center"
+                              : "object-cover object-top"
+                          }`}
+                        />
+                      </div>
+                    </Link>
+                  </Reveal>
+
+                  {/* Title, Role & Concise Overview */}
+                  <div className="mt-5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-serif-display text-2xl tracking-[-0.025em] text-[var(--ink-primary)] sm:text-3xl">
+                        <Link
+                          href={`/work/${project.slug}`}
+                          className="hover:underline hover:decoration-1 hover:underline-offset-4"
+                        >
+                          {project.name}
+                        </Link>
+                      </h3>
+                      <span className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--ink-secondary)]">
+                        {project.duration}
+                      </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono-label inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline-strong)] bg-[var(--bg-elevated)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-lime)] ring-1 ring-black/30" />
-                        {project.status}
-                      </span>
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline-strong)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-dark)] hover:text-[var(--ink-light)]"
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {project.shortDescription}
+                    </p>
+                  </div>
+
+                  {/* Demonstrated Results */}
+                  <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-[var(--border-hairline)] pt-4 sm:grid-cols-2">
+                    {visibleResults.map((result) => (
+                      <div
+                        key={result.metric}
+                        className="border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3"
                       >
-                        <span>Visit live</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                        <div className="font-mono-label text-xs font-semibold tracking-[0.06em] text-[var(--ink-primary)]">
+                          {result.metric}
+                        </div>
+                        <p className="mt-1 text-xs leading-snug text-[var(--ink-secondary)]">
+                          {result.note}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Stack Pills & Case Study Links */}
+                <div className="mt-5 space-y-4 border-t border-[var(--border-hairline)] pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {visibleStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono-label border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {remainingStackCount > 0 && (
+                      <span className="font-mono-label px-1.5 py-0.5 text-[10px] text-[var(--ink-secondary)]">
+                        +{remainingStackCount}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <PillButton
+                      href={`/work/${project.slug}`}
+                      label="Case study & architecture"
+                      variant="dark"
+                    />
+                    <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[var(--ink-primary)]">
+                      {project.slug !== "drdo-dams" && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:underline"
+                        >
+                          <span>Live</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline-strong)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-dark)] hover:text-[var(--ink-light)]"
+                          className="inline-flex items-center gap-1 hover:underline"
                         >
                           <span>GitHub</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -92,295 +202,60 @@ export function FeaturedProjectsSection() {
                       )}
                     </div>
                   </div>
-
-                  {/* Varied editorial body layout */}
-                  <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-                    {/* Screenshot showcase + stack + primary CTA */}
-                    <div
-                      className={`lg:col-span-7 ${
-                        isReversed ? "lg:order-2" : "lg:order-1"
-                      }`}
-                    >
-                      <div className="lg:sticky lg:top-24">
-                        <Reveal className="space-y-5">
-                          <Link
-                            href={`/work/${project.slug}`}
-                            className="group block overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-elevated)] transition-all duration-300 hover:border-[var(--ink-primary)] active:scale-[0.99]"
-                          >
-                          <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 py-2.5">
-                            <div className="flex items-center gap-1.5" aria-hidden="true">
-                              <span className="h-2 w-2 rounded-full bg-black/20" />
-                              <span className="h-2 w-2 rounded-full bg-black/20" />
-                              <span className="h-2 w-2 rounded-full bg-black/20" />
-                            </div>
-                            <span className="font-mono-label text-[10px] tracking-[0.08em] text-[var(--ink-secondary)]">
-                              {project.liveUrl.replace("https://", "")}
-                            </span>
-                            <span className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--ink-primary)] opacity-80 transition-opacity lg:opacity-0 lg:group-hover:opacity-100">
-                              Case study →
-                            </span>
-                          </div>
-                          <div
-                            className={`relative w-full overflow-hidden bg-white ${
-                              project.slug === "orion-movers"
-                                ? "aspect-[16/9]"
-                                : "aspect-[16/10]"
-                            }`}
-                          >
-                            <Image
-                              src={project.screenshot}
-                              alt={project.screenshotAlt}
-                              fill
-                              sizes="(max-width: 1024px) 100vw, 58vw"
-                              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                            />
-                          </div>
-                        </Link>
-
-                        <div className="flex flex-col justify-between gap-4 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center">
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.stack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="font-mono-label border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[10px] tracking-[0.04em] text-[var(--ink-secondary)]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          <PillButton
-                            href={`/work/${project.slug}`}
-                            label="Read engineering case study"
-                            variant="dark"
-                            className="shrink-0 self-start sm:self-auto"
-                          />
-                        </div>
-                        </Reveal>
-                      </div>
-                    </div>
-
-                    {/* Engineering narrative */}
-                    <Reveal
-                      className={`space-y-6 lg:col-span-5 ${
-                        isReversed ? "lg:order-1" : "lg:order-2"
-                      }`}
-                    >
-                      <p className="text-base leading-relaxed text-[var(--ink-primary)] sm:text-[17px]">
-                        {project.shortDescription}
-                      </p>
-
-                      {isCommercial && (
-                        <div className="border-l-2 border-[var(--ink-primary)] pl-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                          <span className="font-mono-label block text-[10px] uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                            {project.role} · {project.location}
-                          </span>
-                          Delivered independently for an international client with automated form-to-CRM intake.
-                        </div>
-                      )}
-
-                      <div className="space-y-4 border-t border-[var(--border-hairline)] pt-5">
-                        <div>
-                          <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
-                            Engineering Challenge
-                          </div>
-                          <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
-                            {project.challenge}
-                          </p>
-                        </div>
-
-                        <div>
-                          <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
-                            Key Technical Decisions
-                          </div>
-                          <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                            {project.decisions.map((decision) => (
-                              <li key={decision} className="flex gap-2.5">
-                                <span
-                                  className="mt-2 h-1 w-1 shrink-0 bg-[var(--ink-primary)]"
-                                  aria-hidden="true"
-                                />
-                                <span>{decision}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div>
-                          <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
-                            Measurable Outcomes
-                          </div>
-                          <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[var(--ink-primary)]">
-                            {project.outcomes.map((outcome) => (
-                              <li key={outcome} className="flex gap-2.5">
-                                <span
-                                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-lime)] ring-1 ring-black/40"
-                                  aria-hidden="true"
-                                />
-                                <span>{outcome}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </Reveal>
-                  </div>
-
-                  {/* Interactive Architecture Visualization */}
-                  <div className="mt-10">
-                    <ArchitectureFlow
-                      title={project.diagramTitle}
-                      caption={project.diagramCaption}
-                      stages={project.architectureStages}
-                    />
-                  </div>
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* Project 04 — Systems Internship Case Study */}
-        {(() => {
-          const drdo = ALL_CASE_STUDIES.find((p) => p.slug === "drdo-dams");
-          if (!drdo) return null;
-          return (
-            <div className="border-t border-[var(--border-hairline-strong)] py-14 sm:py-20">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <SectionEyebrow label="SYSTEMS ARCHITECTURE CASE STUDY" />
-                  <h3 className="font-serif-display mt-3 text-3xl tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
-                    04. {drdo.name} — 3-Node MongoDB Replica Set Prototype
-                  </h3>
-                </div>
-                <span className="font-mono-label inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-hairline-strong)] bg-[var(--bg-elevated)] px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[var(--ink-primary)]">
-                  {drdo.status} · Simulated Scope
-                </span>
-              </div>
-
-              <Reveal className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-                <Link
-                  href="/work/drdo-dams"
-                  className="group block overflow-hidden border border-[var(--border-hairline)] bg-[#111111] transition-transform duration-300 active:scale-[0.99] lg:col-span-6"
-                >
-                  <div className="relative aspect-[2/1] w-full overflow-hidden">
-                    <Image
-                      src={drdo.screenshot}
-                      alt={drdo.screenshotAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-                    />
-                  </div>
-                </Link>
-
-                <div className="space-y-5 lg:col-span-6">
-                  <p className="text-base leading-relaxed text-[var(--ink-primary)]">
-                    {drdo.shortDescription}
-                  </p>
-                  <ul className="space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {drdo.decisions.map((decision) => (
-                      <li key={decision} className="flex gap-2.5">
-                        <span className="mt-2 h-1 w-1 shrink-0 bg-[var(--ink-primary)]" />
-                        <span>{decision}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="flex flex-wrap gap-1.5">
-                    {drdo.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono-label border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[10px] text-[var(--ink-secondary)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <PillButton
-                      href="/work/drdo-dams"
-                      label="Read DRDO DAMS case study"
-                      variant="dark"
-                    />
-                    <a
-                      href={drdo.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline-strong)] px-4 py-2 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-dark)] hover:text-[var(--ink-light)]"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          );
-        })()}
-
-        {/* Additional verified work — compact secondary band */}
-        <div className="mt-8 border-t border-[var(--border-hairline-strong)] pt-14">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <SectionEyebrow label="ADDITIONAL VERIFIED WORK" />
-              <h3 className="font-serif-display mt-3 text-2xl tracking-[-0.025em] text-[var(--ink-primary)] sm:text-3xl">
-                Earlier production & hackathon builds
-              </h3>
-            </div>
-            <p className="text-xs text-[var(--ink-secondary)]">
-              Verified from existing repository records and live deployments.
-            </p>
+        {/* Additional verified work — compact single-row strip */}
+        <div className="mt-10">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <SectionEyebrow label="ADDITIONAL VERIFIED WORK" />
+            <span className="text-xs text-[var(--ink-secondary)]">
+              Earlier production &amp; hackathon builds
+            </span>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {ADDITIONAL_PROJECTS.map((item, idx) => (
               <Reveal
                 key={item.id}
-                delay={idx * 0.06}
-                className="flex flex-col justify-between border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 transition-transform duration-300 active:scale-[0.99]"
+                delay={idx * 0.05}
+                className="flex flex-col justify-between gap-3 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4 sm:p-5"
               >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
-                      {item.category} · {item.duration}
-                    </span>
-                    <span className="font-mono-label bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[10px] text-[var(--ink-primary)]">
-                      {item.verifiedMetric}
-                    </span>
-                  </div>
-
-                  <h4 className="font-serif-display text-2xl text-[var(--ink-primary)]">
-                    {item.name}
-                  </h4>
-
+                <div className="flex items-start gap-4">
                   {item.screenshot && (
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border border-[var(--border-hairline)] bg-black">
+                    <div className="relative h-14 w-20 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-black">
                       <Image
                         src={item.screenshot}
-                        alt={`Logo and identity preview of ${item.name}`}
+                        alt={`Preview of ${item.name}`}
                         fill
-                        sizes="(max-width: 768px) 100vw, 45vw"
-                        className="object-contain p-6"
+                        sizes="80px"
+                        className="object-contain p-2"
                       />
                     </div>
                   )}
-
-                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {item.summary}
-                  </p>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <h3 className="font-serif-display text-xl text-[var(--ink-primary)]">
+                        {item.name}
+                      </h3>
+                      <span className="font-mono-label bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] text-[var(--ink-primary)]">
+                        {item.verifiedMetric}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      {item.summary}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-mono-label text-[10px] text-[var(--ink-secondary)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-4 text-xs font-medium text-[var(--ink-primary)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-2.5 text-xs">
+                  <span className="font-mono-label text-[10px] text-[var(--ink-secondary)]">
+                    {item.stack.slice(0, 4).join(" · ")}
+                  </span>
+                  <div className="flex items-center gap-3 font-medium text-[var(--ink-primary)]">
                     {item.liveUrl && (
                       <a
                         href={item.liveUrl}

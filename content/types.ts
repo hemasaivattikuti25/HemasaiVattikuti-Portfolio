@@ -169,13 +169,3 @@ export interface CertificationItem {
   viewerType?: "pdf" | "image";
   verifiedNote: string;
 }
-
-export interface JournalNote {
-  id: string;
-  date: string;
-  topic: string;
-  title: string;
-  summary: string;
-  takeaway: string;
-  caseStudySlug?: string;
-}

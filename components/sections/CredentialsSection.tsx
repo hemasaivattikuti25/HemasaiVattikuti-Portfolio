@@ -16,7 +16,7 @@ interface ActiveViewer {
   assetType: "pdf" | "image";
 }
 
-export function CredentialsSection() {
+export function CredentialsSection({ compact = false }: { compact?: boolean }) {
   const [viewer, setViewer] = useState<ActiveViewer | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -56,22 +56,30 @@ export function CredentialsSection() {
   return (
     <section
       id="credentials"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] py-20 sm:py-28 lg:py-32"
+      className={`border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)] ${
+        compact ? "py-12 sm:py-16" : "py-20 sm:py-28 lg:py-32"
+      }`}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Achievements */}
         <div>
           <SectionEyebrow label="ACHIEVEMENTS & RECOGNITION" />
-          <h2 className="font-serif-display mt-4 text-[clamp(2.15rem,4.5vw,3.75rem)] font-normal leading-[1] tracking-[-0.03em] text-[var(--ink-primary)]">
+          <h2 className="font-serif-display mt-3 text-[clamp(2rem,4.2vw,3.45rem)] font-normal leading-[1] tracking-[-0.03em] text-[var(--ink-primary)]">
             Competitions &amp; open source.
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 border-t border-l border-[var(--border-hairline)] md:grid-cols-3">
+          <div
+            className={`grid grid-cols-1 border-t border-l border-[var(--border-hairline)] md:grid-cols-3 ${
+              compact ? "mt-7" : "mt-10"
+            }`}
+          >
             {ACHIEVEMENTS.map((item, idx) => (
               <Reveal
                 key={item.id}
                 delay={idx * 0.05}
-                className="flex flex-col justify-between border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] p-7"
+                className={`flex flex-col justify-between border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] ${
+                  compact ? "p-5 sm:p-6" : "p-7"
+                }`}
               >
                 <div>
                   <div className="font-mono-label flex items-center justify-between text-[10px] uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
@@ -117,11 +125,15 @@ export function CredentialsSection() {
         </div>
 
         {/* Certifications */}
-        <div className="mt-20 border-t border-[var(--border-hairline)] pt-16">
+        <div
+          className={`border-t border-[var(--border-hairline)] ${
+            compact ? "mt-10 pt-10" : "mt-20 pt-16"
+          }`}
+        >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <SectionEyebrow label="CERTIFICATIONS & CREDENTIALS" />
-              <h2 className="font-serif-display mt-4 text-3xl tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+              <h2 className="font-serif-display mt-3 text-2xl tracking-[-0.025em] text-[var(--ink-primary)] sm:text-3xl">
                 Verified coursework &amp; certifications.
               </h2>
             </div>
@@ -130,10 +142,18 @@ export function CredentialsSection() {
             </p>
           </div>
 
-          <div className="mt-10 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
+          <div
+            className={`divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)] ${
+              compact ? "mt-6" : "mt-10"
+            }`}
+          >
             {CERTIFICATIONS.map((cert, idx) => (
               <Reveal key={cert.id} delay={idx * 0.04}>
-                <div className="grid grid-cols-1 items-baseline gap-3 py-6 sm:grid-cols-12 sm:gap-6">
+                <div
+                  className={`grid grid-cols-1 items-baseline gap-2.5 sm:grid-cols-12 sm:gap-6 ${
+                    compact ? "py-4" : "py-6 gap-3"
+                  }`}
+                >
                 <div className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-secondary)] sm:col-span-2">
                   {cert.date}
                 </div>
@@ -144,9 +164,11 @@ export function CredentialsSection() {
                   <div className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">
                     {cert.issuer}
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {cert.summary}
-                  </p>
+                  {!compact && (
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {cert.summary}
+                    </p>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-3 sm:col-span-3 sm:justify-end">
                   {cert.viewerAsset ? (

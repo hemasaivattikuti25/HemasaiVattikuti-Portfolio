@@ -1,27 +1,36 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { PROFILE } from "@/content/profile";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
-export function AboutSection() {
+export function AboutSection({ compact = false }: { compact?: boolean }) {
   const { about } = PROFILE;
+  const visibleParagraphs = compact ? about.paragraphs.slice(0, 2) : about.paragraphs;
 
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[var(--bg-dark)] py-20 text-[var(--ink-light)] sm:py-28 lg:py-36"
+      className={`relative overflow-hidden bg-[var(--bg-dark)] text-[var(--ink-light)] ${
+        compact ? "py-14 sm:py-20" : "py-20 sm:py-28 lg:py-36"
+      }`}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div
+          className={`grid grid-cols-1 items-center lg:grid-cols-12 ${
+            compact ? "gap-8 lg:gap-12" : "gap-12 lg:gap-16"
+          }`}
+        >
           {/* Left authentic secondary photograph with restrained editorial treatment */}
           <Reveal className="lg:col-span-5">
-            <div className="relative overflow-hidden border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)]">
+            <div className="relative mx-auto max-w-[320px] overflow-hidden border border-[var(--border-dark)] bg-[var(--bg-dark-elevated)] lg:max-w-none">
               <div className="relative aspect-[4/5] w-full">
                 <Image
                   src={PROFILE.secondaryPhoto}
                   alt="Hemasai Vattikuti — Software Engineer"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  sizes="(max-width: 1024px) 320px, 40vw"
                   className="object-cover object-top grayscale contrast-105"
                 />
                 <div
@@ -41,21 +50,21 @@ export function AboutSection() {
           </Reveal>
 
           {/* Right grounded first-person story */}
-          <Reveal delay={0.1} className="space-y-8 lg:col-span-7">
+          <Reveal delay={0.1} className="space-y-6 lg:col-span-7">
             <div>
               <SectionEyebrow label={about.eyebrow} tone="dark" />
-              <h2 className="font-serif-display mt-5 text-[clamp(2.35rem,5vw,4.35rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--ink-light)]">
+              <h2 className="font-serif-display mt-4 text-[clamp(2.15rem,4.6vw,3.9rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--ink-light)]">
                 {about.heading}
               </h2>
             </div>
 
-            <div className="space-y-5 text-[15px] leading-relaxed text-[var(--ink-light)]/90 sm:text-[17px]">
-              {about.paragraphs.map((p) => (
+            <div className="space-y-4 text-[15px] leading-relaxed text-[var(--ink-light)]/90 sm:text-[17px]">
+              {visibleParagraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-6 border-t border-[var(--border-dark)] pt-8 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 border-t border-[var(--border-dark)] pt-6 sm:grid-cols-3">
               <div>
                 <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent-lime)]">
                   CURRENT ROLE
@@ -69,13 +78,13 @@ export function AboutSection() {
               </div>
               <div>
                 <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-light-muted)]">
-                  DISCIPLINE
+                  EDUCATION
                 </div>
                 <div className="mt-1.5 text-sm font-medium text-[var(--ink-light)]">
-                  Software Engineer
+                  {PROFILE.education.degree}
                 </div>
                 <div className="text-xs text-[var(--ink-light-muted)]">
-                  Applied AI · Product Builder
+                  VIT-AP · {PROFILE.education.duration}
                 </div>
               </div>
               <div>
@@ -90,6 +99,25 @@ export function AboutSection() {
                 </div>
               </div>
             </div>
+
+            {compact && (
+              <div className="flex flex-wrap items-center gap-6 border-t border-[var(--border-dark)] pt-5 text-sm font-medium">
+                <Link
+                  href="/about#philosophy"
+                  className="inline-flex items-center gap-1.5 text-[var(--accent-lime)] hover:underline"
+                >
+                  <span>Full bio, philosophy &amp; education</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/journal"
+                  className="inline-flex items-center gap-1.5 text-[var(--ink-light)]/90 hover:text-[var(--ink-light)] hover:underline"
+                >
+                  <span>Engineering journal</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </Reveal>
         </div>
       </div>

@@ -2,7 +2,6 @@ import type {
   AchievementItem,
   CapabilityGroup,
   CertificationItem,
-  JournalNote,
   PhilosophyPrinciple
 } from "./types";
 
@@ -199,38 +198,5 @@ export const CERTIFICATIONS: CertificationItem[] = [
     viewerAsset: "/certificates/Stanford_Supervised_ML_Certificate.pdf",
     viewerType: "pdf",
     verifiedNote: "Certificate PDF available for inspection"
-  }
-];
-
-export const JOURNAL_NOTES: JournalNote[] = [
-  {
-    id: "local-onnx-matching",
-    date: "Architecture Note · getArole.in",
-    topic: "Applied AI & FinOps",
-    title: "Running 384-d FastEmbed ONNX vectors locally instead of calling paid embedding APIs",
-    summary:
-      "In getArole.in, parsing PDF résumés with PyMuPDF and vectorizing text in-process via BAAI/bge-small-en-v1.5 removes per-query external embedding calls and pairs cleanly with a deterministic Jaccard fallback when LLM timeouts trip the AsyncCircuitBreaker.",
-    takeaway: "Keep semantic search independent of upstream LLM availability.",
-    caseStudySlug: "getarole"
-  },
-  {
-    id: "context-injection-vs-rag",
-    date: "Architecture Note · Mithra Life OS",
-    topic: "AI Systems & Cost Control",
-    title: "Bounded prompt context injection vs. semantic RAG in production",
-    summary:
-      "Mithra's chat engine injects bounded live user state (up to 5 tasks, 8 habits, mood, calendar and 6 trimmed messages) plus regex local intent handling and a 4-hour client cache, while keeping vector(768) journal retrieval disabled until full relevance evaluation is ready.",
-    takeaway: "Ship deterministic bounded context first; only claim RAG once real embeddings and Recall@K evals run end to end.",
-    caseStudySlug: "mithra-life-os"
-  },
-  {
-    id: "idempotent-edge-fallback",
-    date: "Architecture Note · Orion Movers & DRDO",
-    topic: "System Reliability",
-    title: "Why fallback paths need idempotency keys and single authoritative APIs",
-    summary:
-      "Building an edge proxy fallback in Next.js taught me that dual writes to Supabase without idempotency keys or explicit error propagation create subtle duplicate/consistency risks — and why an authoritative persistence layer with an outbox queue is cleaner than swallowing fallback errors.",
-    takeaway: "Fallback paths are only durable when writes are idempotent and failures surface clearly.",
-    caseStudySlug: "orion-movers"
   }
 ];

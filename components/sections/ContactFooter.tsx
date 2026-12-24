@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-export function ContactFooter() {
+export function ContactFooter({ compact = false }: { compact?: boolean }) {
   const [copied, setCopied] = useState(false);
   const currentYear = new Date().getFullYear();
 
@@ -27,7 +27,9 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="bg-[var(--bg-primary)] pt-20 pb-10 sm:pt-28 lg:pt-32"
+      className={`bg-[var(--bg-primary)] ${
+        compact ? "pt-12 pb-8 sm:pt-16" : "pt-20 pb-10 sm:pt-28 lg:pt-32"
+      }`}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
         {/* Oversized editorial closing section */}
@@ -37,7 +39,13 @@ export function ContactFooter() {
             {PROFILE.contact.eyebrow}
           </div>
 
-          <h2 className="font-serif-display mt-5 text-[clamp(3rem,9vw,7.4rem)] font-normal leading-[0.92] tracking-[-0.04em] text-[var(--ink-primary)]">
+          <h2
+            className={`font-serif-display mt-4 font-normal leading-[0.92] tracking-[-0.04em] text-[var(--ink-primary)] ${
+              compact
+                ? "text-[clamp(2.5rem,7.2vw,5.4rem)]"
+                : "mt-5 text-[clamp(3rem,9vw,7.4rem)]"
+            }`}
+          >
             {PROFILE.contact.headlineLines.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -45,11 +53,15 @@ export function ContactFooter() {
             ))}
           </h2>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:mt-5 sm:text-lg">
             {PROFILE.contact.supportingText}
           </p>
 
-          <div className="mt-10 flex flex-col justify-between gap-6 border-b border-[var(--border-hairline)] pb-12 lg:flex-row lg:items-center">
+          <div
+            className={`flex flex-col justify-between gap-6 border-b border-[var(--border-hairline)] lg:flex-row lg:items-center ${
+              compact ? "mt-7 pb-8" : "mt-10 pb-12"
+            }`}
+          >
             <div className="flex flex-wrap items-center gap-3.5">
               <PillButton
                 href={`mailto:${PROFILE.email}`}
@@ -116,7 +128,11 @@ export function ContactFooter() {
         </Reveal>
 
         {/* Fluxio-inspired lower editorial footer */}
-        <div className="grid grid-cols-1 items-end gap-10 pt-14 lg:grid-cols-12">
+        <div
+          className={`grid grid-cols-1 items-end gap-8 lg:grid-cols-12 ${
+            compact ? "pt-10" : "gap-10 pt-14"
+          }`}
+        >
           <Reveal className="space-y-2 lg:col-span-4">
             <div className="font-serif-display text-3xl tracking-[-0.03em] text-[var(--ink-primary)]">
               {PROFILE.name}

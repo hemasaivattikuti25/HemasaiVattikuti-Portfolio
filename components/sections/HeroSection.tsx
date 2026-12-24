@@ -18,11 +18,11 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] pt-6 pb-14 sm:pt-8 sm:pb-20 lg:pb-24"
+      className="relative flex flex-col overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] pt-5 pb-10 sm:pt-7 sm:pb-16 lg:pb-20"
     >
-      {/* Subtle horizontal product reel across all viewports */}
+      {/* Subtle horizontal product reel: top on desktop, below primary CTA & portrait on mobile so Name/Role/CTA land above the fold */}
       <div
-        className="pointer-events-none relative mx-auto mb-4 overflow-hidden opacity-90 sm:mb-5 sm:opacity-85"
+        className="pointer-events-none relative order-2 mx-auto mt-6 w-full overflow-hidden opacity-90 lg:order-1 lg:mt-0 lg:mb-5 lg:opacity-85"
         aria-hidden="true"
       >
         <div className="hero-reel-track gap-3 px-3 sm:gap-5 sm:px-4">
@@ -47,36 +47,36 @@ export function HeroSection() {
         <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[var(--bg-primary)] to-transparent sm:w-24" />
       </div>
 
-      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-8">
-        <div className="relative grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left editorial identity, tagline & CTAs */}
-          <div className="relative z-20 order-2 lg:order-1 lg:col-span-7 lg:pb-4">
+      <div className="relative order-1 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:order-2">
+        <div className="relative grid grid-cols-1 items-end gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left editorial identity, tagline & CTAs — rendered first on mobile so Name, Role & CTA appear immediately */}
+          <div className="relative z-20 order-1 lg:col-span-7 lg:pb-4">
             <Reveal immediate delay={0.04}>
               <SectionEyebrow
                 label={PROFILE.hero.designation}
                 size="lg"
-                className="mb-5"
+                className="mb-3 sm:mb-5"
               />
             </Reveal>
 
             <Reveal immediate delay={0.1}>
-              <h1 className="font-serif-display text-[clamp(2.85rem,6.3vw,5.4rem)] font-normal leading-[0.94] tracking-[-0.035em] text-[var(--ink-primary)]">
+              <h1 className="font-serif-display text-[clamp(2.55rem,6.3vw,5.4rem)] font-normal leading-[0.94] tracking-[-0.035em] text-[var(--ink-primary)]">
                 {PROFILE.name}
               </h1>
-              <p className="font-serif-display mt-3.5 max-w-2xl text-[clamp(1.45rem,2.6vw,2.15rem)] leading-[1.15] tracking-[-0.02em] text-[var(--ink-secondary)]">
+              <p className="font-serif-display mt-2.5 max-w-2xl text-[clamp(1.3rem,2.6vw,2.15rem)] leading-[1.15] tracking-[-0.02em] text-[var(--ink-secondary)] sm:mt-3.5">
                 {PROFILE.hero.tagline}
               </p>
             </Reveal>
 
             <Reveal immediate delay={0.18}>
-              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--ink-primary)] sm:text-[17px]">
+              <p className="mt-3.5 max-w-xl text-[14px] leading-relaxed text-[var(--ink-primary)] sm:mt-5 sm:text-[17px]">
                 {PROFILE.hero.description}
               </p>
 
               {/* Restrained professional indicators */}
               <ul
                 aria-label="Experience and product highlights"
-                className="mt-6 flex flex-col gap-2 border-l border-[var(--border-hairline-strong)] pl-4 text-[13px] font-medium text-[var(--ink-primary)] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2"
+                className="mt-3.5 flex flex-col gap-1.5 border-l border-[var(--border-hairline-strong)] pl-3.5 text-[12px] font-medium text-[var(--ink-primary)] sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 sm:pl-4 sm:text-[13px]"
               >
                 {PROFILE.hero.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export function HeroSection() {
             </Reveal>
 
             <Reveal immediate delay={0.26}>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
                 <PillButton
                   href={PROFILE.hero.primaryCta.href}
                   label={PROFILE.hero.primaryCta.label}
@@ -113,7 +113,7 @@ export function HeroSection() {
                 </a>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[15px] font-medium text-[var(--ink-secondary)] sm:text-base">
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium text-[var(--ink-secondary)] sm:mt-7 sm:gap-x-7 sm:text-base">
                 <a
                   href={PROFILE.github}
                   target="_blank"
@@ -147,12 +147,12 @@ export function HeroSection() {
           </div>
 
           {/* Right studio portrait + clean editorial nameplate */}
-          <div className="relative z-10 order-1 flex flex-col items-center lg:order-2 lg:col-span-5 lg:-mt-20">
+          <div className="relative z-10 order-2 flex flex-col items-center lg:col-span-5 lg:-mt-20">
             <Reveal
               immediate
               delay={0.08}
               y={22}
-              className="relative w-full max-w-[196px] sm:max-w-[320px] lg:max-w-[430px]"
+              className="relative w-full max-w-[168px] sm:max-w-[280px] lg:max-w-[430px]"
             >
               <div className="relative aspect-[834/1024] w-full">
                 <Image
@@ -160,7 +160,7 @@ export function HeroSection() {
                   alt="Portrait of Hemasai Vattikuti — Software Engineer, Applied AI, Product Builder"
                   fill
                   priority
-                  sizes="(max-width: 640px) 196px, (max-width: 1024px) 320px, 430px"
+                  sizes="(max-width: 640px) 168px, (max-width: 1024px) 280px, 430px"
                   className="portrait-fade-mask object-contain object-bottom"
                 />
               </div>
@@ -177,19 +177,20 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom status & scroll indicator */}
-        <div className="mt-10 flex items-center justify-between border-t border-[var(--border-hairline)] pt-4 text-[11px] text-[var(--ink-secondary)] lg:mt-8">
-          <span className="font-mono-label uppercase tracking-[0.14em]">
-            SELECTED WORK · SYSTEMS &amp; APPLIED AI
-          </span>
-          <a
-            href="#journey"
-            className="font-mono-label inline-flex shrink-0 items-center gap-1.5 uppercase tracking-[0.14em] text-[var(--ink-primary)] hover:opacity-70"
-          >
-            <span>Scroll</span>
-            <ArrowDown className="scroll-arrow-float h-3 w-3" aria-hidden="true" />
-          </a>
-        </div>
+      </div>
+
+      {/* Bottom status & scroll indicator */}
+      <div className="order-3 mx-auto mt-6 flex w-full max-w-[1360px] items-center justify-between border-t border-[var(--border-hairline)] px-4 pt-3.5 text-[11px] text-[var(--ink-secondary)] sm:px-8 lg:mt-8">
+        <span className="font-mono-label uppercase tracking-[0.14em]">
+          SELECTED WORK · SYSTEMS &amp; APPLIED AI
+        </span>
+        <a
+          href="#journey"
+          className="font-mono-label inline-flex shrink-0 items-center gap-1.5 uppercase tracking-[0.14em] text-[var(--ink-primary)] hover:opacity-70"
+        >
+          <span>Scroll</span>
+          <ArrowDown className="scroll-arrow-float h-3 w-3" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

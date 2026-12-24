@@ -19,22 +19,28 @@ const CATEGORY_ICONS: Record<string, typeof Server> = {
   languages: Code2
 };
 
-export function CapabilitiesSection() {
+export function CapabilitiesSection({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="capabilities"
-      className="border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] py-20 sm:py-28 lg:py-32"
+      className={`border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] ${
+        compact ? "py-12 sm:py-16" : "py-20 sm:py-28 lg:py-32"
+      }`}
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end">
+        <div
+          className={`grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end ${
+            compact ? "pb-8" : "gap-6 pb-12"
+          }`}
+        >
           <div className="lg:col-span-7">
             <SectionEyebrow label="ENGINEERING CAPABILITIES" />
-            <h2 className="font-serif-display mt-4 text-[clamp(2.25rem,5vw,4.1rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--ink-primary)]">
+            <h2 className="font-serif-display mt-3 text-[clamp(2rem,4.5vw,3.75rem)] font-normal leading-[0.98] tracking-[-0.03em] text-[var(--ink-primary)]">
               Technical depth across the stack.
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[var(--ink-secondary)] lg:col-span-5 lg:max-w-md lg:justify-self-end">
-            Focused capabilities grounded in production projects and internship systems — organized by engineering discipline rather than arbitrary percentages.
+            Focused capabilities grounded in production projects and internship systems — organized by engineering discipline.
           </p>
         </div>
 
@@ -45,7 +51,9 @@ export function CapabilitiesSection() {
               <Reveal
                 key={group.id}
                 delay={idx * 0.04}
-                className="flex flex-col justify-between border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] p-7 sm:p-8"
+                className={`flex flex-col justify-between border-r border-b border-[var(--border-hairline)] bg-[var(--bg-primary)] ${
+                  compact ? "p-5 sm:p-6" : "p-7 sm:p-8"
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -58,15 +66,21 @@ export function CapabilitiesSection() {
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="font-serif-display mt-5 text-2xl tracking-[-0.02em] text-[var(--ink-primary)]">
+                  <h3 className="font-serif-display mt-3.5 text-xl tracking-[-0.02em] text-[var(--ink-primary)] sm:text-2xl">
                     {group.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {group.summary}
-                  </p>
+                  {!compact && (
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {group.summary}
+                    </p>
+                  )}
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] pt-5">
+                <div
+                  className={`flex flex-wrap gap-1.5 border-t border-[var(--border-hairline)] ${
+                    compact ? "mt-4 pt-3.5" : "mt-6 pt-5"
+                  }`}
+                >
                   {group.items.map((item) => (
                     <span
                       key={item}
